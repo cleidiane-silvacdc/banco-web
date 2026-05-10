@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Digital</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>BankPro</span>
+            </div>
+
+            <ul>
+                <li class="active">
+                    <i class="fa-solid fa-house"></i>
+                    Ínicio
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-credit-card"></i>
+                    Cartões
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    Empréstimos
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Financeiro
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Inadimplência
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-gear"></i>
+                    Configurações
+                </li>
+            </ul>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+
+            <!-- HEADER -->
+            <div class="header">
+
+                <div>
+                    <h1>Olá, {{ cliente[1] }}</h1>
+                    <p>Bem-vindo ao seu banco digital</p>
+                </div>
+
+                <div class="perfil">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+            </div>
+
+            <!-- CARD PRINCIPAL -->
+            <div class="cartao-bank">
+
+                <div class="topo-cartao">
+                    <h2>BankPro Platinum</h2>
+                    <i class="fa-solid fa-wifi"></i>
+                </div>
+
+                <div class="numero-cartao">
+                    4589 •••• •••• 4521
+                </div>
+
+                <div class="dados-cartao">
+                    <div>
+                        <small>Titular</small>
+                        <p>{{ cliente[1] }}</p>
+                    </div>
+
+                    <div>
+                        <small>Validade</small>
+                        <p>12/30</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CARDS -->
+            <div class="cards">
+
+                <div class="card saldo">
+                    <div>
+                        <p>Saldo</p>
+                        <h2>R$ {{ cliente[7] }}</h2>
+                    </div>
+
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <div class="card score">
+                    <div>
+                        <p>Score</p>
+                        <h2>{{ cliente[10] }}</h2>
+                    </div>
+
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+
+                <div class="card limite">
+                    <div>
+                        <p>Limite</p>
+                        <h2>R$ {{ cliente[13] }}</h2>
+                    </div>
+
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+
+            </div>
+
+            <!-- INFORMAÇÕES -->
+            <div class="info-area">
+
+                <div class="info-box">
+
+                    <h2>Dados Bancários</h2>
+
+                    <div class="linha">
+                        <span>CPF</span>
+                        <strong>{{ cliente[2] }}</strong>
+                    </div>
+
+                    <div class="linha">
+                        <span>Agência</span>
+                        <strong>{{ cliente[5] }}</strong>
+                    </div>
+
+                    <div class="linha">
+                        <span>Conta</span>
+                        <strong>{{ cliente[6] }}</strong>
+                    </div>
+
+                    <div class="linha">
+                        <span>Status</span>
+
+                        {% if cliente[11] == 1 %}
+                        <strong class="red">Inadimplente</strong>
+                        {% else %}
+                        <strong class="green">Regular</strong>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="acoes">
+
+                    <h2>Operações Bancárias</h2>
+
+                    <form action="/emprestimo" method="POST">
+
+                        <input type="number"
+                            name="valor"
+                            placeholder="Valor do empréstimo"
+                            required>
+
+                        <input type="number"
+                            name="parcelas"
+                            placeholder="Parcelas"
+                            required>
+
+                        <button type="submit">
+                            Solicitar Empréstimo
+                        </button>
+
+                    </form>
+
+                    <div class="grid-botoes">
+
+                        <a href="/inadimplencia">
+                            <button>
+                                Simular Inadimplência
+                            </button>
+                        </a>
+
+                        <a href="/negociar">
+                            <button>
+                                Negociar Dívida
+                            </button>
+                        </a>
+
+                        <a href="/cartao">
+                            <button>
+                                Solicitar Cartão
+                            </button>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
